@@ -1,3 +1,10 @@
+# Si WezTerm se abrio desde un Atajo de Apple, hereda el TMPDIR del helper de
+# Shortcuts: una ruta tan larga que los sockets de Neovim ya no caben en el
+# limite de 104 caracteres de macOS, y fzf-lua falla en serverstart()
+if [[ "$TMPDIR" == *com.apple.shortcuts* ]]; then
+  export TMPDIR="$(getconf DARWIN_USER_TEMP_DIR)"
+fi
+
 # -------------------------------------------------------------------
 # Bienvenida al abrir la terminal (omitida dentro de una terminal de Neovim)
 # En WezTerm el avatar es una imagen (wezterm imgcat); en cualquier otra
